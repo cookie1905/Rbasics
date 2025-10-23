@@ -9,8 +9,7 @@ library(gcookbook)# for the data
 ```
 
 ```{r}
-# 1. 
-# How to create scatter plots?
+# 1. How to create scatter plots?
 # use one of the following
 ```
 
@@ -26,8 +25,7 @@ qplot(wt, mpg, data = mtcars) # or
 ggplot(mtcars, aes(x=wt, y=mpg)) + geom_point()
 ```
 ```{r}
-# 2. 
-# How to create line plots
+# 2. How to create line plots
 ```
 
 ```{r}
@@ -113,8 +111,74 @@ ggplot(mtcars, aes(x=factor(cyl), fill = factor(cyl))) + geom_bar() + xlab("Cyli
 ```
 
 ```{r}
+# 4. How to create histograms?
+# to view distribution of one dimensional data.
 
+```
 
+```{r}
+hist(mtcars$mpg)
+hist(mtcars$mpg, main="") # remove heading
+```
+```{r}
+range(mtcars$mpg) # So the minimum = 10.4 and maximum = 33.9.
 
+```
+```{r}
+hist(mtcars$mpg, breaks = 10) # divides your range into 10 equal intervals.
+
+# here R divides the range 10.4 to 33.9 into 10 equal-width intervals.
+# The total range = 33.9 − 10.4 = 23.5
+# So each bin width = 23.5 ÷ 10 = 2.35
+
+```
+```{r}
+# can also use
+qplot(mtcars$mpg)
+
+qplot(mtcars$mpg, bins=10) #  tells ggplot2 to aim for 10 bars.
+
+```
+
+```{r}
+# How to create boxplots?
+# for comparing distributions.
+
+```
+
+```{r}
+# plot create boxplot when we pass a factor of x values and a vector of y values.
+
+plot(ToothGrowth$supp, ToothGrowth$len)
+
+levels(ToothGrowth$supp) # confirmed x is a factor
+```
+```{r}
+View(ToothGrowth) 
+
+# if bot x and y are on same dataframe.
+boxplot(len ~ supp, data = ToothGrowth)
+```
+```{r}
+# Put interaction of two variables on x-axis
+boxplot(len ~ supp + dose, data = ToothGrowth)
+```
+```{r}
+qplot(ToothGrowth$supp, ToothGrowth$len, geom="boxplot") # or
+qplot(x=supp, y=len, data = ToothGrowth, geom="boxplot")
+```
+```{r}
+ggplot(ToothGrowth, aes(x=supp, y=len, fill = supp)) + geom_boxplot() + theme_minimal() +
+    labs(x = "supplier", y = "length")
+```
+
+```{r}
+# boxplot(len ~ supp + dose, data = ToothGrowth) 
+
+# using qplot
+qplot(interaction(supp, dose), len, data=ToothGrowth, geom="boxplot")
+
+# using ggplot
+ggplot(ToothGrowth, aes(x=interaction(supp, dose), y=len, fill = interaction(supp, dose))) + geom_boxplot() 
 ```
 
