@@ -1,0 +1,120 @@
+---
+title: "R How to visualize data"
+output: html_notebook
+---
+
+```{r}
+library(ggplot2)
+library(gcookbook)# for the data
+```
+
+```{r}
+# 1. 
+# How to create scatter plots?
+# use one of the following
+```
+
+```{r}
+plot(mtcars$wt, mtcars$mpg) # basic plot
+qplot(mtcars$wt, mtcars$mpg) # a function of ggplot2
+
+# if the two vectors are in a dataframe, for example
+mtcars = data.frame(wt=mtcars$wt, mpg=mtcars$mpg)
+
+# then use
+qplot(wt, mpg, data = mtcars) # or
+ggplot(mtcars, aes(x=wt, y=mpg)) + geom_point()
+```
+```{r}
+# 2. 
+# How to create line plots
+```
+
+```{r}
+
+par(mfrow = c(1, 2)) #plots 2 plots in a one row
+
+# --- Plot 1: base plot only ---
+plot(pressure$temperature, pressure$pressure, type = "l")
+points(pressure$temperature, pressure$pressure)
+
+# --- Plot 2: same plot + extra line ---
+plot(pressure$temperature, pressure$pressure, type = "l")
+points(pressure$temperature, pressure$pressure)
+lines(pressure$temperature/2, pressure$pressure/2, col = "red")
+points(pressure$temperature/2, pressure$pressure/2, col = "red")
+
+```
+```{r}
+# using qplot()
+
+qplot(pressure$temperature, pressure$pressure, geom = c("line", "point"))
+```
+
+```{r}
+# if we have vectors in a dataframe
+# note: to use gbgplot we always need vectors in a daraframe-
+
+# create dataframe
+pressure_df = data.frame(temp=pressure$temperature, pressure=pressure$pressure)
+
+qplot(x=temp, y=pressure, data = pressure_df, geom = c("line", "point"))
+```
+```{r}
+ggplot(pressure_df, aes(x=temp, y=pressure)) + geom_line() + geom_point()
+```
+```{r}
+# to add more lines
+
+ggplot(pressure_df, aes(x=temp, y=pressure)) + 
+  geom_line() +
+  geom_point() +
+  geom_line(aes(temp/2, pressure/2), col="red") +
+  geom_point(aes(temp/2, pressure/2), col="red")
+```
+```{r}
+# 3.
+# How to create barplots?
+
+```
+
+```{r}
+grocery_sales <- data.frame(
+  Product = c("Apple", "Banana", "Cashew", "Milk", "Peanuts"),
+  Sales = c(25, 40, 30, 15, 50)
+)
+
+barplot(grocery_sales$Sales, names.arg = grocery_sales$Product) 
+# names.arg is used when names is in another vector.
+
+qplot(x=Product, y=Sales, data = grocery_sales, geom = "col") # geom is col since we already have Sale values for each product.
+
+ggplot(grocery_sales, aes(x=Product, y=Sales)) + geom_col()
+ggplot(grocery_sales, aes(x=Product, y=Sales, fill=Product)) + geom_col()
+```
+```{r}
+# another example
+mtcars$cyl
+```
+```{r}
+table(mtcars$cyl) # we have here the count data 
+```
+
+```{r}
+# If the vector has names for the elements, the names will automatically be used as labels
+barplot(table(mtcars$cyl)) # or 
+
+qplot(mtcars$cyl, geom = "bar") # mtcars$cyl is treated as continuous
+qplot(factor(mtcars$cyl)) # to treat it as discrete use factor()
+qplot(factor(mtcars$cyl), geom = "bar", xlab = "Cyl") # to setx axis as Cyl
+
+ggplot(mtcars, aes(x=factor(cyl))) + geom_bar() + xlab("Cylinders")
+ggplot(mtcars, aes(x=factor(cyl), fill = factor(cyl))) + geom_bar() + xlab("Cylinders")
+```
+
+```{r}
+
+
+
+```
+
