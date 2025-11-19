@@ -12,7 +12,7 @@ The examples are meant to help understand the basics of R plotting using both **
 
 ---
 
-### 📘 Reference
+### Reference
 
 Some of the material and examples are inspired by:
 
@@ -20,8 +20,4 @@ Some of the material and examples are inspired by:
 > O’Reilly Media, Copyright © 2013 Winston Chang  
 > ISBN: 978-1-449-31695-2
 
----
 
-### 🧠 Purpose
-
-This repository serves as a sandbox to practice and explore data visualization techniques in R — no production or research data is included.
